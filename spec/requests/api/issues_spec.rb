@@ -28,7 +28,9 @@ RSpec.describe "Api::Issues", type: :request do
       it "returns 422 if issue email is invalid" do
         post close_api_issue_url(@issue), params: { closed_by_email: "invalid_email" }
 
+        body = JSON.parse(response.body)
         expect(response).to have_http_status(:unprocessable_entity)
+        expect(body["errors"]).to match_array([ "Author email is invalid" ])
       end
 
       it "returns 404 if issue is not found" do
