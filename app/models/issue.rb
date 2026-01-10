@@ -1,6 +1,7 @@
 class Issue < ApplicationRecord
   belongs_to :project
   belongs_to :assignee, class_name: "User", inverse_of: :assigned_issues, optional: true
+  has_many :comments
 
   enum :status, { open: "open", in_progress: "in_progress", closed: "closed" }, default: :open
   enum :priority, { high: 1, medium: 2, low: 3 }, default: :medium
