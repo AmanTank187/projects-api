@@ -7,4 +7,12 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  namespace :api do
+    resources :issues, only: [] do
+      member do
+        post :close
+      end
+    end
+  end
 end

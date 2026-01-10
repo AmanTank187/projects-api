@@ -1,5 +1,7 @@
 module Issues
   class Close
+    Result = Struct.new(:success?, :issue, :errors)
+
     def self.call(issue:, closed_by_email:)
       new(issue: issue, closed_by_email: closed_by_email).call
     end
@@ -17,9 +19,9 @@ module Issues
           author_email: @closed_by_email
         )
       end
-      true
-    rescue ActiveRecord::RecordInvalid
-      false
+      Result.new(true, @issue, nil)
+    rescue ActiveRecord::RecordInvalid => e
+      Result.new(false, @issue, e.record.errors.full_messages)
     end
   end
 end

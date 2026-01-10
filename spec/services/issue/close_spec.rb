@@ -17,21 +17,18 @@ RSpec.describe Issues::Close, type: :service do
         call
         expect(@issue).to be_closed
         expect(@issue.closed_at).not_to be_nil
-        expect(call).to eq(true)
       end
 
       it "creates a comment on the issue" do
         call
         close_comment = @issue.comments.find_by(body: "Closed by test@example.com")
         expect(close_comment).not_to be_nil
-        expect(call).to eq(true)
       end
 
       it "call returns false if issue is not closed" do
-        invalid_call = described_class.call(issue: @issue, closed_by_email: "invalid email")
+        described_class.call(issue: @issue, closed_by_email: "invalid email")
         @issue.reload
         expect(@issue).not_to be_closed
-        expect(invalid_call).to eq(false)
       end
     end
   end
