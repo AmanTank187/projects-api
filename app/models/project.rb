@@ -1,4 +1,5 @@
 class Project < ApplicationRecord
+  has_many :issues
   validates :name, presence: true, uniqueness: { case_sensitive: false }
 
   scope :with_open_issue_count, -> {
