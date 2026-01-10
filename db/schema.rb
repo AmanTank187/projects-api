@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_01_10_120849) do
+ActiveRecord::Schema[8.0].define(version: 2026_01_10_135410) do
   create_table "comments", force: :cascade do |t|
     t.integer "issue_id", null: false
     t.text "body", null: false
@@ -24,7 +24,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_01_10_120849) do
     t.integer "project_id", null: false
     t.string "title", null: false
     t.string "status", null: false
-    t.integer "priority", null: false
+    t.integer "priority", default: 2, null: false
     t.integer "assignee_id"
     t.datetime "closed_at"
     t.datetime "created_at", null: false
