@@ -7,6 +7,10 @@ class Issue < ApplicationRecord
 
   before_save :set_closed_at, if: :will_save_change_to_status?
 
+  scope :open_only, -> { where.not(status: "closed") }
+  scope :high_priority, -> { where(priority: 1) }
+  scope :recent_first, -> { order(created_at: :desc) }
+
   def set_closed_at
     self.closed_at = closed? ? Time.current : nil
   end
